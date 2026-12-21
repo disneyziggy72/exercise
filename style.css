@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  color: #000000;
+  background: #ffffff;
+}
+
+.grid {
+  position: relative;
+  width: min(100%, 177.78svh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15em 0.7em;
+  
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+}
+
+.b li {white-space: nowrap;}
+
+.a1 { --x: 40.4%; --y: 40%;   --cap: 30%;  --width: 11%; }
+.a2 { --x: 35.5%; --y: 35%;   --cap: 20%;  --width: 17%; }
+.a3 { --x: 28.5%; --y: 28%;   --cap: 6.3%; --width: 25%; }
+.a4 { --x: 17%;   --y: 25%;                --width: 28%; }
+.a5 { --x: 6.4%;  --y: 18.5%;              --width: 16%; }
+
+.top    { top: var(--cap); }
+.bottom { top: calc(100% - var(--cap)); }
+
+.upper-left,
+.lower-left {left: var(--x);}
+  
+.upper-right,
+.lower-right {left: calc(100% - var(--x));}
+  
+.upper-left,
+.upper-right {top: var(--y);}
+  
+.lower-left,
+.lower-right {top: calc(100% - var(--y));}
+
+.upper-left,
+.lower-right {--angle: -60deg;}
+  
+.upper-right,
+.lower-left {--angle: 60deg;}
+
+.h {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  font-weight: 500;
+  color:#ffffff;
+  background-color: #000000;
+}
+
+@media screen and (min-width: 700px) and (max-width: 1000px) {
+  .a1 { --x: 37%; --y: 41%; --cap: 35%; --width: 14%; }
+  .a2 { --x: 33%; --y: 34%; --cap: 21%; --width: 22%; }
+  .a3 { --x: 28%; --y: 28%; --cap: 4.6%; --width: 29%; }
+  .a4 { --x: 17.8%; --y: 22%; --width: 39%; }
+  .a5 { --x: 12%; --y: 12%; --width: 22%; }
+
+  .a3 .top,
+  .a3 .bottom { --width: 28%; }
+
+  .upper-left,
+  .lower-right { --angle: -42deg; }
+
+  .upper-right,
+  .lower-left { --angle: 42deg; }
+  
+  .b{
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .grid {
+    display: grid;
+    row-gap: 68px;
+    width: min(78%, 320px);
+    aspect-ratio: auto;
+    padding: 24px 0 64px;
+    text-align: center;
+  }
+
+  .a {
+    display: contents;
+  }
+
+  .b {
+    position: static;
+    width: 100%;
+    line-height: 1.5;
+    transform: rotate(-12deg);
+    font-size: 12px;
+  }
+
+  .b:nth-child(even) {
+    transform: rotate(12deg);
+  }
+
+  .b li {
+    max-width: 100%;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .h {
+    position: static;
+    transform: none;
+    justify-self: center;
+  }
+}
